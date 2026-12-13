@@ -16,6 +16,8 @@
 <link rel="icon" type="image/png" href="./assets/icon.png">
 <link rel="apple-touch-icon" href="./assets/icon-192.png">
 <link rel="stylesheet" href="./assets/css/main.css?v=20261109a">
+  <link rel="stylesheet" href="./assets/css/lang.css">
+  <script src="./assets/js/lang.js"></script>
 </head>
 <body class="publications-page" data-page="publications">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -131,5 +133,6 @@ window.addEventListener('load',function(){setTimeout(fitWidgets,300);setTimeout(
 window.addEventListener('resize',fitWidgets);
 window.addEventListener('message',function(ev){try{var d=ev.data;if(d&&d.type==='widget-height'&&d.h>80){document.querySelectorAll('iframe.widget-frame').forEach(function(f){if((f.getAttribute('src')||'').indexOf(d.name+'.html')>=0){f.style.height=d.h+'px';}});}}catch(e){}});
 </script>
+<script src="./assets/js/lang-ui.js"></script>
 </body>
 </html>

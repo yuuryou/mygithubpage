@@ -1,0 +1,603 @@
+{
+  "generated": "2026-12-13",
+  "pages": {
+    "404": {
+      "file": "404.html",
+      "strings": 25,
+      "title": "Page not found · Jason Xu",
+      "description": "That page does not exist.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "about": {
+      "file": "about.html",
+      "strings": 135,
+      "title": "About Me · Jason Xu",
+      "description": "About Jason Xu — tribal linguist, phonetician, AI rider (pro AI regulations and educations).",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "agent-skills": {
+      "file": "agent-skills.html",
+      "strings": 36,
+      "title": "Agent skills · Jason Xu",
+      "description": "Jason",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "articles__classroom-instruction-that-works": {
+      "file": "articles/classroom-instruction-that-works.html",
+      "strings": 99,
+      "title": "Classroom Instruction That Works · Jason Xu",
+      "description": "Nine research-based strategies for effective, culturally responsive teaching.",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "articles__language-teaching-approaches-compared": {
+      "file": "articles/language-teaching-approaches-compared.html",
+      "strings": 114,
+      "title": "Language Teaching Approaches Compared · Jason Xu",
+      "description": "A field guide to the major methods and the research behind them.",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "articles__linguists-role-in-documentation": {
+      "file": "articles/linguists-role-in-documentation.html",
+      "strings": 266,
+      "title": "Linguist's Role in Documentation · Jason Xu",
+      "description": "The documentary linguist as participant, analyst, and advocate.",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "articles__second-language-teaching-methods": {
+      "file": "articles/second-language-teaching-methods.html",
+      "strings": 198,
+      "title": "Second Language Teaching Methods · Jason Xu",
+      "description": "From grammar-translation to communicative classrooms, a long read.",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "articles__task-based-approach": {
+      "file": "articles/task-based-approach.html",
+      "strings": 95,
+      "title": "The Task-Based Approach · Jason Xu",
+      "description": "Learning by doing — task-based language teaching in practice.",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "assets__widgets__agent-skills-indigenous": {
+      "file": "assets/widgets/agent-skills-indigenous.html",
+      "strings": 32,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__agent-skills-workflow": {
+      "file": "assets/widgets/agent-skills-workflow.html",
+      "strings": 28,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__asd": {
+      "file": "assets/widgets/asd.html",
+      "strings": 36,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__bigfive": {
+      "file": "assets/widgets/bigfive.html",
+      "strings": 15,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__childhood-trauma": {
+      "file": "assets/widgets/childhood-trauma.html",
+      "strings": 15,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__cognitive-biases": {
+      "file": "assets/widgets/cognitive-biases.html",
+      "strings": 15,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__kilhaa": {
+      "file": "assets/widgets/kilhaa.html",
+      "strings": 15,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__mbti": {
+      "file": "assets/widgets/mbti.html",
+      "strings": 14,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__pactspire": {
+      "file": "assets/widgets/pactspire.html",
+      "strings": 15,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__rehab": {
+      "file": "assets/widgets/rehab.html",
+      "strings": 15,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__romaine": {
+      "file": "assets/widgets/romaine.html",
+      "strings": 6,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__skill-indigenous": {
+      "file": "assets/widgets/skill-indigenous.html",
+      "strings": 15,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__sleepycat": {
+      "file": "assets/widgets/sleepycat.html",
+      "strings": 15,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "assets__widgets__tea": {
+      "file": "assets/widgets/tea.html",
+      "strings": 4,
+      "title": "",
+      "description": "",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "childhood-trauma-study__CPTSD childhood trauma-cn": {
+      "file": "childhood-trauma-study/CPTSD childhood trauma-cn.html",
+      "strings": 413,
+      "title": "复杂性创伤后压力症（CPTSD）：童年创伤的理解与疗愈 | Understanding & Healing Childhood Trauma",
+      "description": "以创伤知情方式介绍复杂性创伤后压力症、童年创伤、神经系统反应、人际关系、疗愈方法与自助工具。",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "childhood-trauma-study__CPTSD childhood trauma": {
+      "file": "childhood-trauma-study/CPTSD childhood trauma.html",
+      "strings": 413,
+      "title": "複雜性創傷後壓力症（CPTSD）：童年創傷的理解與療癒 | Understanding & Healing Childhood Trauma",
+      "description": "以創傷知情方式介紹複雜性創傷後壓力症、童年創傷、神經系統反應、人際關係、療癒方法與自助工具。",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "childhood-trauma-study__cptsd-en": {
+      "file": "childhood-trauma-study/cptsd-en.html",
+      "strings": 419,
+      "title": "Complex Post-Traumatic Stress Disorder (CPTSD): Understanding & Healing Childhood Trauma",
+      "description": "A trauma-informed educational guide to complex PTSD, childhood trauma, nervous-system responses, relationships, healing approaches, and self-help tools.",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "childhood-trauma-study__development-cn": {
+      "file": "childhood-trauma-study/development-cn.html",
+      "strings": 43,
+      "title": "童年创伤的发展路径 | Developmental Pathways of Childhood Trauma",
+      "description": "介绍童年创伤从产前至成年可能影响发展的路径，并以适应与复原为核心。",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "childhood-trauma-study__development-en": {
+      "file": "childhood-trauma-study/development-en.html",
+      "strings": 43,
+      "title": "Developmental Pathways of Childhood Trauma",
+      "description": "An educational overview of how childhood trauma can influence development from the prenatal period through adulthood, with a focus on adaptation and recovery.",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "childhood-trauma-study__development": {
+      "file": "childhood-trauma-study/development.html",
+      "strings": 43,
+      "title": "童年創傷的發展路徑 | Developmental Pathways of Childhood Trauma",
+      "description": "介紹童年創傷從產前至成年可能影響發展的路徑，並以適應與復原為核心。",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "childhood-trauma-study": {
+      "file": "childhood-trauma-study/index.html",
+      "strings": 7,
+      "title": "CPTSD — Understanding and Healing Childhood Trauma",
+      "description": "Choose English, Traditional Chinese, or Simplified Chinese to explore the CPTSD and childhood-trauma educational guide.",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "childhood-trauma-study__references-cn": {
+      "file": "childhood-trauma-study/references-cn.html",
+      "strings": 428,
+      "title": "参考文献 — CPTSD 童年创伤理解与疗愈",
+      "description": "支持 CPTSD 与童年创伤教育指南的可搜索学术参考文献。",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "childhood-trauma-study__references-en": {
+      "file": "childhood-trauma-study/references-en.html",
+      "strings": 427,
+      "title": "References — CPTSD: Understanding and Healing Childhood Trauma",
+      "description": "Searchable academic references supporting the CPTSD and childhood-trauma educational guide.",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "childhood-trauma-study__references": {
+      "file": "childhood-trauma-study/references.html",
+      "strings": 428,
+      "title": "參考文獻 — CPTSD：童年創傷的理解與療癒",
+      "description": "支援 CPTSD 與童年創傷教育指南的可搜尋學術參考文獻。",
+      "dict": {
+        "zh-Hans": false,
+        "zh-Hant": false,
+        "ja": false
+      }
+    },
+    "endangered-languages": {
+      "file": "endangered-languages.html",
+      "strings": 34,
+      "title": "Endangered languages · Jason Xu",
+      "description": "Manchu, Umatilla, and the work of language documentation.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "evolutionary-medicine": {
+      "file": "evolutionary-medicine.html",
+      "strings": 33,
+      "title": "Evolutionary Medicine · Jason Xu",
+      "description": "Principles of evolutionary medicine.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "generative-ai": {
+      "file": "generative-ai.html",
+      "strings": 44,
+      "title": "Generative AI · Jason Xu",
+      "description": "From Markov chains to transformers — a hub on generative AI.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "gpts__academic-research-partner": {
+      "file": "gpts/academic-research-partner.html",
+      "strings": 30,
+      "title": "Academic Research Partner · Jason Xu",
+      "description": "Evidence-based research partner with professor-level explanations, adaptive tone, gap analysis, visual aids, long-term memory, prioritized academic databases, ranked reliability labels, evidence weight summaries, overturn watch, consensus shift alerts, and version history tracking.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "gpts__decision-guide-consultant": {
+      "file": "gpts/decision-guide-consultant.html",
+      "strings": 30,
+      "title": "Decision Guide Consultant · Jason Xu",
+      "description": "A patient consultant who guides users step by step in making choices without deciding for them.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "gpts__idea-discussion-partner": {
+      "file": "gpts/idea-discussion-partner.html",
+      "strings": 30,
+      "title": "Universal Idea Discussion Partner · Jason Xu",
+      "description": "A discussion partner combining logical reasoning, fact-checking, and adaptive communication — with two-pass verification and built-in search.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "gpts__methodology-auditor": {
+      "file": "gpts/methodology-auditor.html",
+      "strings": 30,
+      "title": "Full-Spectrum Methodology Auditor · Jason Xu",
+      "description": "A methodology auditor who distrusts the study and hunts for flaws, biases, and hidden assumptions.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "gpts__news-reader": {
+      "file": "gpts/news-reader.html",
+      "strings": 30,
+      "title": "News Reader · Jason Xu",
+      "description": "Your personally reliable news and research paper reporter. Verifies claims, rates bias, and explains conclusions with transparent, cited evidence.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "gpts__online-search-assistant": {
+      "file": "gpts/online-search-assistant.html",
+      "strings": 30,
+      "title": "Online Search Assistant · Jason Xu",
+      "description": "Search for anything online with minimal fake information. Strict SCDF-X + UnifiedSearch pipeline research assistant.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "gpts__promptcraft-pro": {
+      "file": "gpts/promptcraft-pro.html",
+      "strings": 30,
+      "title": "PromptCraft Pro · Jason Xu",
+      "description": "Build your own prompt. Refines and finalizes AI prompts using the R.E.S.P.O.N.D. framework in conversational style.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "gpts__rag-r1-vectorium": {
+      "file": "gpts/rag-r1-vectorium.html",
+      "strings": 30,
+      "title": "RAG-R1 Vectorium · Jason Xu",
+      "description": "Strict inference-safe RAG-R1 pipeline: format learning, policy selection, multi-query — private scratchpad and auditable reasoning.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "index": {
+      "file": "index.html",
+      "strings": 36,
+      "title": "Jason Xu — personal site",
+      "description": "Personal site of Jason Xu — tribal linguist, phonetician, AI rider (pro AI regulations and educations), second language teacher, and cat dad to Winter and Meadow.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "interests": {
+      "file": "interests.html",
+      "strings": 35,
+      "title": "My interests · Jason Xu",
+      "description": "Linguistics, second language teaching, science, and generative AI — the things that keep Jason busy.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "linguistics": {
+      "file": "linguistics.html",
+      "strings": 47,
+      "title": "Linguistics · Jason Xu",
+      "description": "My linguistics notes — phonetics, phonology, sociolinguistics, and the languages I work with.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "my-gpts": {
+      "file": "my-gpts.html",
+      "strings": 41,
+      "title": "My GPTs · Jason Xu",
+      "description": "Custom GPTs built by Jason Xu.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "prompt-engineering": {
+      "file": "prompt-engineering.html",
+      "strings": 44,
+      "title": "Prompt engineering · Jason Xu",
+      "description": "Prompt engineering, My GPTs, and AI research tools by Jason Xu.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "publications": {
+      "file": "publications.html",
+      "strings": 37,
+      "title": "Publications · Jason Xu",
+      "description": "Publications and research projects by Jason Xu.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "science": {
+      "file": "science.html",
+      "strings": 27,
+      "title": "Science · Jason Xu",
+      "description": "Evolutionary medicine — why our bodies fail us.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "slt": {
+      "file": "slt.html",
+      "strings": 40,
+      "title": "Second Language Teaching · Jason Xu",
+      "description": "Five essays on second language teaching and research.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "sociolinguistics": {
+      "file": "sociolinguistics.html",
+      "strings": 28,
+      "title": "Sociolinguistics · Jason Xu",
+      "description": "How language varies and changes in social contexts.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "tiny-experiments": {
+      "file": "tiny-experiments.html",
+      "strings": 30,
+      "title": "Tiny experiments · Jason Xu",
+      "description": "More personal data. Probably nothing to see here.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    },
+    "winter-meadow": {
+      "file": "winter-meadow.html",
+      "strings": 38,
+      "title": "Winter & Meadow · Jason Xu",
+      "description": "Meadow, the older sister. Winter, the younger sister. A gallery of two very good cats.",
+      "dict": {
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
+      }
+    }
+  },
+  "totals": {
+    "pages": 54,
+    "strings": 4626
+  }
+}
