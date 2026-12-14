@@ -740,3 +740,45 @@
   setActive(0, { force: true });
 })();
 
+/* ---- embedded widget scroll gate ----
+   See .widget-gate in main.css. Touch gestures starting inside an <iframe>
+   are owned by the frame document, so page scrolling could stall over a
+   widget card. On coarse pointers every .widget-block gets a transparent
+   sibling button: the page keeps the first gesture, a tap activates the
+   widget, and any page scroll re-arms the gate. */
+(function () {
+  var coarse = window.matchMedia("(pointer: coarse)");
+  var gates = [];
+
+  function build(block) {
+    if (block.querySelector(".widget-gate")) return;
+    var gate = document.createElement("button");
+    gate.type = "button";
+    gate.className = "widget-gate";
+    gate.setAttribute("aria-label", "Activate interactive widget");
+    gate.addEventListener("click", function () { block.classList.add("is-live"); });
+    block.appendChild(gate);
+    gates.push(block);
+  }
+
+  function sync() {
+    if (!coarse.matches) {
+      gates.forEach(function (b) { b.classList.remove("is-live"); });
+      return;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".widget-block"), build);
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!coarse.matches) return;
+    for (var i = 0; i < gates.length; i++) {
+      if (gates[i].classList.contains("is-live")) gates[i].classList.remove("is-live");
+    }
+  }, { passive: true });
+
+  if (coarse.addEventListener) coarse.addEventListener("change", sync);
+  else if (coarse.addListener) coarse.addListener(sync);
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync);
+  else sync();
+})();
