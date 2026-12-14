@@ -323,7 +323,6 @@
 .concept-box,
 .glass-panel-blur,
 .gallery-item,
-.findme-inner,
 .hero-content,
 .section--intro .container.narrow {
   background-image: var(--jx-mat-line);
@@ -381,7 +380,6 @@
   .concept-box,
   .glass-panel-blur,
   .gallery-item,
-  .findme-inner,
   .hero-content,
   .section--intro .container.narrow {
     background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.05)), var(--jx-mat-solid);
@@ -408,7 +406,6 @@
   .link-card,
   .toolkit-card,
   .concept-box,
-  .findme-inner,
   .social-btn,
   .chip {
     background-color: rgba(18, 19, 24, 0.92);
@@ -432,7 +429,6 @@
   .concept-box,
   .glass-panel-blur,
   .gallery-item,
-  .findme-inner,
   .hero-content,
   .section--intro .container.narrow,
   .btn,
