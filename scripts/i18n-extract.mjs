@@ -120,7 +120,7 @@ function bodyOf(html) {
 }
 
 function decodeEntities(s) {
-  const map = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", '#8217': '\u2019', '#8216': '\u2018', '#8220': '\u201c', '#8221': '\u201d', '#8212': '\u2014', '#8211': '\u2013', '#8230': '\u2026' };
+  const map = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ldquo: '\u201c', rdquo: '\u201d', lsquo: '\u2018', rsquo: '\u2019', mdash: '\u2014', ndash: '\u2013', hellip: '\u2026', rarr: '\u2192', larr: '\u2190', middot: '\u00b7', copy: '\u00a9', reg: '\u00ae', trade: '\u2122', times: '\u00d7', divide: '\u00f7', minus: '\u2212', deg: '\u00b0', laquo: '\u00ab', raquo: '\u00bb', bull: '\u2022', sect: '\u00a7', para: '\u00b6', plusmn: '\u00b1', ge: '\u2265', le: '\u2264', ne: '\u2260', '#39': "'", '#8217': '\u2019', '#8216': '\u2018', '#8220': '\u201c', '#8221': '\u201d', '#8212': '\u2014', '#8211': '\u2013', '#8230': '\u2026' };
   return s.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (all, ent) => {
     if (map[ent]) return map[ent];
     if (ent[0] === '#') {

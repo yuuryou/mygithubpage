@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-14",
   "pages": {
     "404": {
       "file": "404.html",
@@ -40,9 +40,9 @@
       "title": "Classroom Instruction That Works · Jason Xu",
       "description": "Nine research-based strategies for effective, culturally responsive teaching.",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "articles__language-teaching-approaches-compared": {
@@ -51,9 +51,9 @@
       "title": "Language Teaching Approaches Compared · Jason Xu",
       "description": "A field guide to the major methods and the research behind them.",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "articles__linguists-role-in-documentation": {
@@ -62,9 +62,9 @@
       "title": "Linguist's Role in Documentation · Jason Xu",
       "description": "The documentary linguist as participant, analyst, and advocate.",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "articles__second-language-teaching-methods": {
@@ -73,9 +73,9 @@
       "title": "Second Language Teaching Methods · Jason Xu",
       "description": "From grammar-translation to communicative classrooms, a long read.",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "articles__task-based-approach": {
@@ -84,9 +84,9 @@
       "title": "The Task-Based Approach · Jason Xu",
       "description": "Learning by doing — task-based language teaching in practice.",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "assets__widgets__agent-skills-indigenous": {
@@ -249,9 +249,9 @@
       "title": "复杂性创伤后压力症（CPTSD）：童年创伤的理解与疗愈 | Understanding & Healing Childhood Trauma",
       "description": "以创伤知情方式介绍复杂性创伤后压力症、童年创伤、神经系统反应、人际关系、疗愈方法与自助工具。",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "childhood-trauma-study__CPTSD childhood trauma": {
@@ -260,9 +260,9 @@
       "title": "複雜性創傷後壓力症（CPTSD）：童年創傷的理解與療癒 | Understanding & Healing Childhood Trauma",
       "description": "以創傷知情方式介紹複雜性創傷後壓力症、童年創傷、神經系統反應、人際關係、療癒方法與自助工具。",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "childhood-trauma-study__cptsd-en": {
@@ -271,9 +271,9 @@
       "title": "Complex Post-Traumatic Stress Disorder (CPTSD): Understanding & Healing Childhood Trauma",
       "description": "A trauma-informed educational guide to complex PTSD, childhood trauma, nervous-system responses, relationships, healing approaches, and self-help tools.",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "childhood-trauma-study__development-cn": {
@@ -282,9 +282,9 @@
       "title": "童年创伤的发展路径 | Developmental Pathways of Childhood Trauma",
       "description": "介绍童年创伤从产前至成年可能影响发展的路径，并以适应与复原为核心。",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "childhood-trauma-study__development-en": {
@@ -293,9 +293,9 @@
       "title": "Developmental Pathways of Childhood Trauma",
       "description": "An educational overview of how childhood trauma can influence development from the prenatal period through adulthood, with a focus on adaptation and recovery.",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "childhood-trauma-study__development": {
@@ -304,9 +304,9 @@
       "title": "童年創傷的發展路徑 | Developmental Pathways of Childhood Trauma",
       "description": "介紹童年創傷從產前至成年可能影響發展的路徑，並以適應與復原為核心。",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "childhood-trauma-study": {
@@ -315,9 +315,9 @@
       "title": "CPTSD — Understanding and Healing Childhood Trauma",
       "description": "Choose English, Traditional Chinese, or Simplified Chinese to explore the CPTSD and childhood-trauma educational guide.",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "childhood-trauma-study__references-cn": {
@@ -326,9 +326,9 @@
       "title": "参考文献 — CPTSD 童年创伤理解与疗愈",
       "description": "支持 CPTSD 与童年创伤教育指南的可搜索学术参考文献。",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "childhood-trauma-study__references-en": {
@@ -337,9 +337,9 @@
       "title": "References — CPTSD: Understanding and Healing Childhood Trauma",
       "description": "Searchable academic references supporting the CPTSD and childhood-trauma educational guide.",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "childhood-trauma-study__references": {
@@ -348,9 +348,9 @@
       "title": "參考文獻 — CPTSD：童年創傷的理解與療癒",
       "description": "支援 CPTSD 與童年創傷教育指南的可搜尋學術參考文獻。",
       "dict": {
-        "zh-Hans": false,
-        "zh-Hant": false,
-        "ja": false
+        "zh-Hans": true,
+        "zh-Hant": true,
+        "ja": true
       }
     },
     "endangered-languages": {
