@@ -1,6 +1,6 @@
 /* ============================================================
    compat.css — legacy / cross-browser fallbacks
-   build 20261214g · loaded AFTER main.css + lang.css
+   build 20261214h · loaded AFTER main.css + lang.css
 
    Purpose: keep the site usable on older Samsung Internet,
    iOS Safari, Android Chrome and iOS Chrome builds that lack
@@ -162,7 +162,6 @@ html {
 .no-cssvars .toolkit-card,
 .no-cssvars .gpt-hero-card,
 .no-cssvars .timeline-card,
-.no-cssvars .cv-item,
 .no-cssvars .concept-box,
 .no-cssvars .pub,
 .no-cssvars .gallery-item,

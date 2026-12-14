@@ -319,7 +319,6 @@
 .link-card,
 .toolkit-card,
 .timeline-card,
-.cv-item,
 .concept-box,
 .glass-panel-blur,
 .gallery-item,
@@ -334,7 +333,6 @@
 }
 
 /* card-like lists / rows share the fill but keep their own geometry */
-.cv-item,
 .concept-box,
 .link-card,
 .toolkit-card,
@@ -376,7 +374,6 @@
   .link-card,
   .toolkit-card,
   .timeline-card,
-  .cv-item,
   .concept-box,
   .glass-panel-blur,
   .gallery-item,
@@ -425,7 +422,6 @@
   .link-card,
   .toolkit-card,
   .timeline-card,
-  .cv-item,
   .concept-box,
   .glass-panel-blur,
   .gallery-item,
