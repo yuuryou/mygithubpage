@@ -296,7 +296,11 @@
         entry.hidden = !show;
         if (show) visible += 1;
       });
-      count.textContent = visible + ' ' + text.results;
+      count.textContent = visible + ' ';
+      const unit = document.createElement('span');
+      unit.className = 'reference-count-unit';
+      unit.textContent = text.results;
+      count.appendChild(unit);
       document.querySelectorAll('#references h3, #references h4').forEach(function (heading) {
         let next = heading.nextElementSibling;
         let hasVisible = false;

@@ -136,12 +136,19 @@
   /* ---------------------------------------------------------- dict load */
 
   var BASE = scriptBase();
+  /* Page source language. Most pages are authored in English; a few
+     (childhood-trauma-study/*.html) are authored in Chinese. Those pages may
+     ship an English dictionary too, so switching back to English shows real
+     English instead of the Chinese source text. */
+  var SRC_LANG = String(document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+  var NEEDS_EN = !/^en\b/.test(SRC_LANG);
   var cache = {};
   var state = {
     lang: 'en',
     dict: null,
     texts: [],
     attrs: [],
+    /* <title> is still empty while this script runs in <head>; boot() fills it */
     title: document.title,
     desc: null,
     collected: false
@@ -197,7 +204,8 @@
   }
 
   function fetchDict(lang, sync) {
-    if (!lang || lang === 'en') return null;
+    if (!lang) return null;
+    if (lang === 'en' && !NEEDS_EN) return null;
     if (sync) {
       if (cache[lang] === undefined) cache[lang] = assemble(lang);
       return cache[lang];
@@ -260,7 +268,7 @@
       var raw = node.nodeValue;
       if (!raw || !normalize(raw)) continue;
       if (skippable(node.parentNode)) continue;
-      state.texts.push({ n: node, o: raw, k: key(normalize(raw)) });
+      state.texts.push({ n: node, p: node.parentNode, o: raw, k: key(normalize(raw)) });
     }
 
     var ATTRS = ['alt', 'title', 'aria-label', 'placeholder'];
@@ -288,11 +296,24 @@
     var map = dict && dict.strings ? dict.strings : null;
 
     var i, rec, lead, trail, t;
+    writer = true;
     for (i = 0; i < state.texts.length; i++) {
       rec = state.texts[i];
+      t = map ? map[rec.k] : undefined;
+      var val = t === undefined ? rec.o : t;
+      /* A third-party script (e.g. GSAP SplitText on .js-split headings) may
+         replace our text nodes with its own markup. Rewrite the owning element
+         instead so a language switch still takes effect. */
+      if (!rec.n.parentNode) {
+        var host = rec.p;
+        if (host && host.parentNode && host.querySelector && host.querySelector('[class*="split-word"]')) {
+          host.textContent = val;
+          if (host.firstChild) { rec.n = host.firstChild; rec.p = host; }
+        }
+        continue;
+      }
       lead = rec.o.match(/^\s*/)[0];
       trail = rec.o.match(/\s*$/)[0];
-      t = map ? map[rec.k] : undefined;
       rec.n.nodeValue = (t === undefined ? rec.o : lead + t + trail);
     }
     for (i = 0; i < state.attrs.length; i++) {
@@ -302,13 +323,82 @@
     }
 
     var meta = (dict && dict.meta) || {};
-    document.title = meta.title || state.title;
+    document.title = meta.title || state.title || document.title;
     if (state.desc) {
       var d = meta.description;
       state.desc.el.setAttribute('content', d === undefined ? state.desc.o : d);
     }
     document.documentElement.lang = state.lang === 'en' ? 'en' : state.lang;
     document.documentElement.setAttribute('data-lang', state.lang);
+    writer = false;
+  }
+
+  /* ------------------------------------------- live DOM (JS-injected UI) */
+
+  /* Content written by page scripts after the first collect() (search boxes,
+     notices, floating controls) has no dictionary key yet. Absorb it so those
+     strings follow the language switch too. */
+  var writer = false;
+  var observer = null;
+
+  function seenText(node) {
+    for (var i = 0; i < state.texts.length; i++) if (state.texts[i].n === node) return true;
+    return false;
+  }
+  function seenAttr(el, a) {
+    for (var i = 0; i < state.attrs.length; i++) if (state.attrs[i].el === el && state.attrs[i].a === a) return true;
+    return false;
+  }
+
+  var LIVE_ATTRS = ['alt', 'title', 'aria-label', 'placeholder'];
+
+  function absorb(root) {
+    if (!state.collected || !root) return 0;
+    var added = 0, i, j, els = [];
+    if (root.nodeType === 1) els.push(root);
+    if (root.querySelectorAll) {
+      var all = root.querySelectorAll('*');
+      for (i = 0; i < all.length; i++) els.push(all[i]);
+    }
+    for (i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (SKIP_TAGS[el.tagName] || skippable(el)) continue;
+      for (j = 0; j < LIVE_ATTRS.length; j++) {
+        var v = el.getAttribute(LIVE_ATTRS[j]);
+        if (!v || !normalize(v) || seenAttr(el, LIVE_ATTRS[j])) continue;
+        state.attrs.push({ el: el, a: LIVE_ATTRS[j], o: v, k: key(normalize(v)) });
+        added++;
+      }
+    }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var raw = node.nodeValue;
+      if (!raw || !normalize(raw)) continue;
+      if (skippable(node.parentNode)) continue;
+      if (seenText(node)) continue;
+      state.texts.push({ n: node, p: node.parentNode, o: raw, k: key(normalize(raw)) });
+      added++;
+    }
+    return added;
+  }
+
+  function observe() {
+    if (observer || !window.MutationObserver || !document.body) return;
+    observer = new MutationObserver(function (records) {
+      if (writer) return;
+      var added = 0, i, j;
+      for (i = 0; i < records.length; i++) {
+        var r = records[i];
+        if (r.type === 'childList') {
+          for (j = 0; j < r.addedNodes.length; j++) added += absorb(r.addedNodes[j]);
+        } else if (r.type === 'characterData') {
+          added += absorb(r.target);
+        }
+      }
+      if (added) apply();
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   /* ------------------------------------------------------------- events */
@@ -329,8 +419,8 @@
     // Only sync <html lang> and expose a mapped API, never rewrite its markup.
     document.documentElement.lang = state.lang === 'en' ? 'en' : state.lang;
     document.documentElement.setAttribute('data-lang', state.lang);
-  } else if (state.lang !== 'en') {
-    // synchronous fetch in <head>: no flash of English before the first paint
+  } else if (state.lang !== 'en' || NEEDS_EN) {
+    // synchronous fetch in <head>: no flash of the source language before paint
     state.dict = fetchDict(state.lang, true);
     document.documentElement.setAttribute('data-lang', state.lang);
   } else {
@@ -339,7 +429,9 @@
 
   function boot() {
     if (CBA_MODE) { fire(); return; }
+    if (!state.title) state.title = document.title;
     collect();
+    observe();
     if (state.lang !== 'en' && !state.dict) {
       state.dict = fetchDict(state.lang, false);
       fire(); // UI label updates immediately; text follows when the file lands
@@ -377,8 +469,8 @@
     try { window.localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* ignore */ }
     if (next === state.lang && state.collected) { fire(); return next; }
     state.lang = next;
-    var nd = next === 'en' ? null : fetchDict(next, false);
-    if (next !== 'en' && !nd) {
+    var nd = (next === 'en' && !NEEDS_EN) ? null : fetchDict(next, false);
+    if (!nd && (next !== 'en' || NEEDS_EN)) {
       // dictionary still in flight: keep the current text, apply when it lands
       collect();
       fire();
