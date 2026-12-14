@@ -17,7 +17,11 @@
       dictionary already exists, which languages are complete.
    4. With --inject, inserts (or repairs) the stylesheet / script tags that
       load the language system into each HTML page, using a path relative to
-      that page so sub-directory pages keep working.
+      that page so sub-directory pages keep working. Pages that already ship
+      their own language engine or switcher (cognitive-biases subtree,
+      data-lang-switch / data-i18n / cba.lang / page-local switchLang()) are
+      detected and skipped, and any previously injected tags are removed from
+      them.
 
    Key contract (must stay in sync with assets/js/lang.js)
      normalize(s)  = s.replace(/\s+/g, ' ').trim()
@@ -46,6 +50,41 @@ const SKIP_DIRS = new Set(['.git', 'node_modules', 'cognitive-biases', '_source'
 // Elements whose text is never translated.
 const SKIP_TAGS = ['script', 'style', 'noscript', 'code', 'pre', 'svg', 'kbd', 'samp', 'textarea'];
 const ATTRS = ['alt', 'title', 'aria-label', 'placeholder'];
+
+// Pages that already ship their own language engine / switcher must NOT get the
+// global floating switcher: a second control would fight the page's own state
+// (?lang= routing, cba.lang storage, its own <select>/<button>). Detection is
+// intentionally structural (signatures in the markup), not a hard-coded list, so
+// new self-managed pages are excluded automatically.
+const OWN_DIRS = ['cognitive-biases']; // cba.lang + en-us/cn-zh/cn-tw/jp paths
+const OWN_ENGINE_SIGS = [
+  [/data-lang-switch/i, 'data-lang-switch host element'],
+  [/data-i18n(?=[\s=>])/i, 'data-i18n bindings'],
+  [/\bcba\.lang\b/, 'cba.lang storage key'],
+  [/function\s+switchLang\b|\bswitchLang\s*\(/, 'page-local switchLang()'],
+  [/\bsetLang\s*=\s*function|\bfunction\s+setLang\s*\(/, 'page-local setLang()'],
+  [/id=["'](?:langSwitch|languageSwitch|langToggle|lang-toggle)["']/i, 'page-local language toggle element'],
+  [/class=["'][^"']*\blang-switch-btn\b/i, 'page-local language switch button'],
+];
+
+/** Returns a human-readable reason when the page manages languages itself. */
+function ownLanguageEngine(absFile, html) {
+  const rel = path.relative(ROOT, absFile).replace(/\\/g, '/');
+  for (const dir of OWN_DIRS) {
+    if (rel === dir || rel.startsWith(dir + '/')) return `own engine subtree: ${dir}/`;
+  }
+  for (const [re, why] of OWN_ENGINE_SIGS) {
+    if (re.test(html)) return why;
+  }
+  return null;
+}
+
+// Assets owned by the global switcher. Removed from self-managed pages.
+const STRIP_TAGS = [
+  /[ \t]*<link[^>]*href=["'][^"']*assets\/css\/lang\.css["'][^>]*>[ \t]*\r?\n?/gi,
+  /[ \t]*<script[^>]*src=["'][^"']*assets\/js\/lang-ui\.js["'][^>]*>\s*<\/script>[ \t]*\r?\n?/gi,
+  /[ \t]*<script[^>]*src=["'][^"']*assets\/js\/lang\.js["'][^>]*>\s*<\/script>[ \t]*\r?\n?/gi,
+];
 
 const args = new Set(process.argv.slice(2));
 const INJECT = args.has('--inject');
@@ -298,15 +337,32 @@ for (const [k, v] of [...perPage.entries()].sort((a, b) => b[1].data.items.lengt
 // ---- injection
 if (INJECT) {
   let changed = 0;
+  let stripped = 0;
+  const excluded = [];
   const allFiles = walk(ROOT, [], true).sort();
   for (const file of allFiles) {
+    const rel = path.relative(ROOT, file).replace(/\\/g, '/');
     const html = fs.readFileSync(file, 'utf8');
+    const own = ownLanguageEngine(file, html);
+    if (own) {
+      let next = html;
+      for (const re of STRIP_TAGS) next = next.replace(re, '');
+      excluded.push(`${rel}  (${own})`);
+      if (next !== html) {
+        fs.writeFileSync(file, next);
+        stripped++;
+        console.log('removed global switcher from:', rel, '—', own);
+      }
+      continue;
+    }
     const next = inject(html, file);
     if (next !== html) {
       fs.writeFileSync(file, next);
       changed++;
-      console.log('injected:', path.relative(ROOT, file));
+      console.log('injected:', rel);
     }
   }
-  console.log(`injected pages: ${changed}/${allFiles.length}`);
+  console.log(`injected pages: ${changed}/${allFiles.length - excluded.length}`);
+  console.log(`self-managed pages excluded: ${excluded.length} (tags removed on ${stripped})`);
+  for (const e of excluded) console.log('  -', e);
 }

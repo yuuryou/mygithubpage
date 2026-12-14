@@ -1,9 +1,40 @@
 /* ==========================================================================
    jasonyxu.us — lang.css  (floating liquid-glass language switcher)
-   Reuses the site's existing glass tokens from assets/css/main.css
-   (--glass-1/2/3, --glass-edge, --glass-blur, --glass-sat, --glass-shadow)
-   and falls back to the same values on pages that do not define them.
+   --------------------------------------------------------------------------
+   Single source of truth for the floating "文A" button's glass look.
+
+   The component is intentionally self-contained: every value it paints with is
+   declared here as a --jx-* token, so the button looks identical on pages that
+   load assets/css/main.css and on pages that do not (widgets, standalone
+   study pages, embeds). No page-level --glass-* token, no page CSS can change
+   the appearance of the switcher.
+
+   Matte / frosted tuning (uniform across the whole site):
+     tint alphas     10% / 16% / 24% white  (was 5.5% / 9% / 14%)
+     blur            18px                   (was 20px)
+     saturation      1.25                   (was 1.45 — lower = more matte)
    ========================================================================== */
+
+:root {
+  /* frosted matte fill layers (idle / hover / active) */
+  --jx-glass-tint-1: rgba(255, 255, 255, 0.10);
+  --jx-glass-tint-2: rgba(255, 255, 255, 0.16);
+  --jx-glass-tint-3: rgba(255, 255, 255, 0.24);
+  /* rim + light + depth */
+  --jx-glass-edge: rgba(255, 255, 255, 0.24);
+  --jx-glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --jx-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.36);
+  /* frosting */
+  --jx-glass-blur: 18px;
+  --jx-glass-sat: saturate(1.25);
+  /* menu panel (slightly denser than the button so text stays legible) */
+  --jx-glass-panel-top: rgba(26, 27, 32, 0.86);
+  --jx-glass-panel-bottom: rgba(12, 13, 17, 0.92);
+  /* opaque matte fallback where backdrop-filter is unavailable */
+  --jx-glass-solid: rgba(17, 18, 22, 0.94);
+  --jx-glass-solid-panel: rgba(12, 13, 17, 0.97);
+  --jx-glass-focus: rgba(140, 190, 255, 0.55);
+}
 
 .jx-lang-dock {
   position: fixed;
@@ -17,6 +48,11 @@
   gap: 10px;
   transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: transform, opacity;
+}
+
+.jx-lang-dock.is-open {
+  /* menu open: dock stays put, never slides away mid-interaction */
+  transform: none;
 }
 
 .jx-lang-dock.is-hidden {
@@ -41,11 +77,11 @@
   min-height: 44px;
   padding: 0 6px 0 4px;
   border-radius: 19px;
-  border: 1px solid var(--glass-edge, rgba(255, 255, 255, 0.16));
-  background: linear-gradient(160deg, var(--glass-2, rgba(255, 255, 255, 0.09)), var(--glass-1, rgba(255, 255, 255, 0.055)));
-  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) var(--glass-sat, saturate(1.45));
-  backdrop-filter: blur(var(--glass-blur, 20px)) var(--glass-sat, saturate(1.45));
-  box-shadow: var(--glass-shadow, 0 10px 30px rgba(0, 0, 0, 0.28)), var(--glass-inset, inset 0 1px 0 rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--jx-glass-edge);
+  background: linear-gradient(160deg, var(--jx-glass-tint-2), var(--jx-glass-tint-1));
+  -webkit-backdrop-filter: blur(var(--jx-glass-blur)) var(--jx-glass-sat);
+  backdrop-filter: blur(var(--jx-glass-blur)) var(--jx-glass-sat);
+  box-shadow: var(--jx-glass-inset), var(--jx-glass-shadow);
   color: #fff;
   cursor: pointer;
   font-family: inherit;
@@ -56,8 +92,9 @@
 
 .jx-lang-btn:hover,
 .jx-lang-btn:focus-visible {
-  background: linear-gradient(160deg, var(--glass-3, rgba(255, 255, 255, 0.14)), var(--glass-2, rgba(255, 255, 255, 0.09)));
-  border-color: rgba(255, 255, 255, 0.34);
+  background: linear-gradient(160deg, var(--jx-glass-tint-3), var(--jx-glass-tint-2));
+  border-color: var(--jx-glass-edge);
+  box-shadow: var(--jx-glass-inset), var(--jx-glass-shadow);
   transform: translateY(-2px);
   outline: none;
 }
@@ -65,7 +102,7 @@
 .jx-lang-btn:active { transform: translateY(0) scale(0.97); }
 
 .jx-lang-btn:focus-visible {
-  box-shadow: 0 0 0 3px rgba(140, 190, 255, 0.55), var(--glass-shadow, 0 10px 30px rgba(0, 0, 0, 0.28));
+  box-shadow: 0 0 0 3px var(--jx-glass-focus), var(--jx-glass-inset), var(--jx-glass-shadow);
 }
 
 .jx-lang-glyph {
@@ -114,11 +151,11 @@
   min-width: 172px;
   padding: 8px;
   border-radius: 18px;
-  border: 1px solid var(--glass-edge, rgba(255, 255, 255, 0.16));
-  background: linear-gradient(160deg, rgba(28, 28, 34, 0.72), rgba(14, 14, 18, 0.78));
-  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) var(--glass-sat, saturate(1.45));
-  backdrop-filter: blur(var(--glass-blur, 20px)) var(--glass-sat, saturate(1.45));
-  box-shadow: var(--glass-shadow, 0 18px 44px rgba(0, 0, 0, 0.42)), var(--glass-inset, inset 0 1px 0 rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--jx-glass-edge);
+  background: linear-gradient(160deg, var(--jx-glass-panel-top), var(--jx-glass-panel-bottom));
+  -webkit-backdrop-filter: blur(var(--jx-glass-blur)) var(--jx-glass-sat);
+  backdrop-filter: blur(var(--jx-glass-blur)) var(--jx-glass-sat);
+  box-shadow: var(--jx-glass-inset), 0 18px 44px rgba(0, 0, 0, 0.42);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -157,14 +194,14 @@
 
 .jx-lang-item:hover,
 .jx-lang-item:focus-visible {
-  background: var(--glass-2, rgba(255, 255, 255, 0.09));
+  background: var(--jx-glass-tint-2);
   color: #fff;
   outline: none;
 }
 
 .jx-lang-item[data-current="true"] {
-  background: linear-gradient(160deg, var(--glass-3, rgba(255, 255, 255, 0.14)), var(--glass-2, rgba(255, 255, 255, 0.09)));
-  border-color: var(--glass-edge, rgba(255, 255, 255, 0.16));
+  background: linear-gradient(160deg, var(--jx-glass-tint-3), var(--jx-glass-tint-2));
+  border-color: var(--jx-glass-edge);
   color: #fff;
   font-weight: 700;
 }
@@ -199,6 +236,16 @@
   .jx-lang-menu { min-width: 158px; }
 }
 
+/* ------------------------------------------------- no backdrop-filter ---- */
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .jx-lang-btn {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.06)), var(--jx-glass-solid);
+  }
+
+  .jx-lang-menu { background: var(--jx-glass-solid-panel); }
+}
+
 /* -------------------------------------------------------- reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
@@ -215,7 +262,7 @@
   .jx-lang-dock.is-hidden { transform: none; }
 }
 
-/* ------------------------------------------------------------- dark/light */
+/* ------------------------------------------------------------- contrast -- */
 
 @media (prefers-contrast: more) {
   .jx-lang-btn { background: rgba(12, 12, 16, 0.92); border-color: #fff; }
