@@ -1,5 +1,8 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../assets/css/lang.css?v=20261214e">
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><link rel="stylesheet" href="../../assets/css/lang.css?v=20261214g">
+<link rel="stylesheet" href="../../assets/css/compat.css?v=20261214b">
   <script src="../../assets/js/lang.js"></script>
+<script src="../../assets/js/compat.js?v=20261214a"></script>
 </head><body style="margin: 0"><script>window.onmessage = function(event) {event.source.postMessage({iframeId: event.data, scrollHeight: document.body.getBoundingClientRect().height || document.body.scrollHeight}, event.origin);};</script><section class="kilhaa-compact" aria-labelledby="kilhaa-title">
   <div class="kilhaa-compact__copy">
     <p class="kilhaa-compact__kicker">
@@ -120,9 +123,11 @@
   .kilhaa-compact {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+    gap: 5vw;
     gap: clamp(1.75rem, 5vw, 4.5rem);
     max-width: 1180px;
     margin: 2rem auto;
+    padding: 4vw;
     padding: clamp(1.5rem, 4vw, 3rem);
     overflow: hidden;
     border: 1px solid var(--glass-edge);
@@ -170,6 +175,7 @@
   .kilhaa-compact h2 {
     max-width: 12ch;
     margin: 0;
+    font-size: 4.6vw;
     font-size: clamp(2.2rem, 4.6vw, 4rem);
     font-weight: 760;
     letter-spacing: -0.065em;

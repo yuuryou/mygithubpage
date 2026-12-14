@@ -1,4 +1,7 @@
-<!doctype html><html><head><meta charset="utf-8"></head><body style="margin: 0"><script>window.onmessage = function(event) {event.source.postMessage({iframeId: event.data, scrollHeight: document.body.getBoundingClientRect().height || document.body.scrollHeight}, event.origin);};</script><div style="display: flex; justify-content: center"><!-- Paste this entire snippet into a single GoDaddy Website Builder HTML block. No external libs needed. -->
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><link rel="stylesheet" href="../../assets/css/compat.css?v=20261214b">
+<script src="../../assets/js/compat.js?v=20261214a"></script>
+</head><body style="margin: 0"><script>window.onmessage = function(event) {event.source.postMessage({iframeId: event.data, scrollHeight: document.body.getBoundingClientRect().height || document.body.scrollHeight}, event.origin);};</script><div style="display: flex; justify-content: center"><!-- Paste this entire snippet into a single GoDaddy Website Builder HTML block. No external libs needed. -->
 <section id="romaine-app" lang="en">
   <style>
     /* Namespaced styles to avoid conflicts */
@@ -18,9 +21,12 @@
     #romaine-app .r-card { border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); border-radius: 22px; padding: 16px; box-shadow: 0 6px 26px rgba(0,0,0,.25); transition: transform .15s ease, box-shadow .2s ease, background .2s ease; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
     #romaine-app .r-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.35); background: rgba(255,255,255,0.16); }
     #romaine-app .r-section { scroll-margin-top: 96px; }
-    #romaine-app .r-h1 { font-size: clamp(24px, 3vw, 40px); font-weight: 800; margin: 8px 0 6px; }
-    #romaine-app .r-h2 { font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; margin: 22px 0 10px; }
-    #romaine-app .r-h3 { font-size: clamp(18px, 2vw, 22px); font-weight: 700; margin: 14px 0 8px; }
+    #romaine-app .r-h1 { font-size: 3vw;
+ font-size: clamp(24px, 3vw, 40px); font-weight: 800; margin: 8px 0 6px; }
+    #romaine-app .r-h2 { font-size: 2.2vw;
+ font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; margin: 22px 0 10px; }
+    #romaine-app .r-h3 { font-size: 2vw;
+ font-size: clamp(18px, 2vw, 22px); font-weight: 700; margin: 14px 0 8px; }
     #romaine-app .r-muted { opacity: .88; }
     #romaine-app .r-toc { position: sticky; top: 96px; max-height: 60vh; overflow: auto; padding: 10px; border: 1px solid rgba(255,255,255,0.25); border-radius: 16px; background: rgba(255,255,255,0.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
     #romaine-app .r-toc a { color: #fff; text-decoration: none; font-size: 14px; display: block; margin: 6px 0; }

@@ -1,5 +1,8 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../assets/css/lang.css?v=20261214e">
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><link rel="stylesheet" href="../../assets/css/lang.css?v=20261214g">
+<link rel="stylesheet" href="../../assets/css/compat.css?v=20261214b">
   <script src="../../assets/js/lang.js"></script>
+<script src="../../assets/js/compat.js?v=20261214a"></script>
 </head><body style="margin:0">
 <script>window.onmessage = function(event) {event.source.postMessage({iframeId: event.data, scrollHeight: document.body.getBoundingClientRect().height || document.body.scrollHeight}, event.origin);};</script>
 <!-- ==== Big Five Profile + 30 Facets (Interactive Spiderweb, Glass UI) ==== -->
@@ -40,6 +43,7 @@
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
       color: var(--text);
       position: relative;
+      padding: 3vw;
       padding: clamp(18px, 3vw, 28px);
       background:
         linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2)),
@@ -59,9 +63,11 @@
 
     .header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: clamp(14px,2vw,18px);
+      gap: 12px; margin-bottom: 2vw;
+ margin-bottom: clamp(14px,2vw,18px);
     }
     .title {
+      font-size: 3vw;
       font-size: clamp(20px, 3vw, 28px);
       font-weight: 800; letter-spacing: 0.2px;
       line-height: 1.1;
@@ -78,6 +84,7 @@
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(300px, 1fr));
+      gap: 2vw;
       gap: clamp(16px, 2vw, 24px);
       align-items: stretch;
     }
@@ -183,7 +190,8 @@
     .hint { font-size: 12px; color: var(--muted); }
 
     /* ---- notes card ---- */
-    .notes { margin-top: clamp(16px, 2vw, 24px); }
+    .notes { margin-top: 2vw;
+ margin-top: clamp(16px, 2vw, 24px); }
     .notes ul { margin: 4px 0 0 0; padding: 0 16px 8px 34px; }
     .notes li { font-size: 13px; line-height: 1.6; color: var(--text); }
     .footer-note {

@@ -1,5 +1,8 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../assets/css/lang.css?v=20261214e">
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><link rel="stylesheet" href="../../assets/css/lang.css?v=20261214g">
+<link rel="stylesheet" href="../../assets/css/compat.css?v=20261214b">
   <script src="../../assets/js/lang.js"></script>
+<script src="../../assets/js/compat.js?v=20261214a"></script>
 </head><body style="margin: 0"><script>window.onmessage = function(event) {event.source.postMessage({iframeId: event.data, scrollHeight: document.body.getBoundingClientRect().height || document.body.scrollHeight}, event.origin);};</script><section class="indigenous-skill-section" aria-labelledby="indigenous-skill-title">
   <div class="indigenous-skill-hero">
     <div class="indigenous-skill-copy">
@@ -185,6 +188,7 @@
   .indigenous-skill-section {
     max-width: 1180px;
     margin: 3rem auto;
+    padding: 5vw;
     padding: clamp(1.4rem, 5vw, 4.5rem);
     overflow: hidden;
     border: 1px solid var(--indigenous-skill-border);
@@ -210,6 +214,7 @@
   .indigenous-skill-hero {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+    gap: 8vw;
     gap: clamp(2rem, 8vw, 7rem);
     align-items: center;
   }
@@ -237,6 +242,7 @@
   .indigenous-skill-copy h2 {
     max-width: 15ch;
     margin: 0;
+    font-size: 5.3vw;
     font-size: clamp(2.3rem, 5.3vw, 4.65rem);
     font-weight: 760;
     letter-spacing: -0.065em;
@@ -251,6 +257,7 @@
     max-width: 62ch;
     margin: 1.6rem 0 0;
     color: var(--indigenous-skill-muted);
+    font-size: 1.4vw;
     font-size: clamp(1rem, 1.4vw, 1.08rem);
     line-height: 1.8;
   }
@@ -424,14 +431,18 @@
   .indigenous-skill-use {
     display: grid;
     grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
+    gap: 6vw;
     gap: clamp(2rem, 6vw, 5rem);
+    margin-top: 8vw;
     margin-top: clamp(3.5rem, 8vw, 7rem);
+    padding-top: 5vw;
     padding-top: clamp(2rem, 5vw, 4.2rem);
     border-top: 1px solid var(--indigenous-skill-border);
   }
 
   .indigenous-skill-use__heading h3 {
     margin: 0;
+    font-size: 3.2vw;
     font-size: clamp(1.7rem, 3.2vw, 2.45rem);
     letter-spacing: -0.045em;
     line-height: 1.06;
@@ -490,6 +501,7 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: 1rem;
     align-items: start;
+    margin-top: 5vw;
     margin-top: clamp(2rem, 5vw, 4rem);
     padding: 1.25rem 1.35rem;
     border: 1px solid rgba(155, 140, 255, 0.22);

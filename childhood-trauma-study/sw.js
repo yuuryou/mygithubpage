@@ -3,7 +3,7 @@
    Cache-first strategy for offline access
    ============================================ */
 
-const CACHE_NAME = 'cptsd-guide-v2';
+const CACHE_NAME = 'cptsd-guide-v3';
 const PRECACHE_ASSETS = [
   '/childhood-trauma-study/index.html',
   '/childhood-trauma-study/cptsd-en.html',
@@ -17,8 +17,10 @@ const PRECACHE_ASSETS = [
   '/childhood-trauma-study/references-cn.html',
   '/childhood-trauma-study/site-enhancements.css',
   '/childhood-trauma-study/site-enhancements.js',
-  '/childhood-trauma-study/background-poster.jxl',
-  '/childhood-trauma-study/forest-ambience.mp3'
+  '/childhood-trauma-study/background-poster.jpg',
+  '/childhood-trauma-study/forest-ambience.mp3',
+  '/assets/css/compat.css',
+  '/assets/js/compat.js'
 ];
 
 /* ----- Install: precache core assets ----- */

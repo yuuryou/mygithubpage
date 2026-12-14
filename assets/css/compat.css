@@ -1,0 +1,210 @@
+/* ============================================================
+   compat.css — legacy / cross-browser fallbacks
+   build 20261214g · loaded AFTER main.css + lang.css
+
+   Purpose: keep the site usable on older Samsung Internet,
+   iOS Safari, Android Chrome and iOS Chrome builds that lack
+   flex gap / aspect-ratio / backdrop-filter / focus-visible.
+   Every block is @supports-guarded so modern engines are
+   completely unaffected.
+   ============================================================ */
+
+/* ---------- 1. mobile text auto-sizing (iOS landscape zoom) ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ---------- 2. no backdrop-filter: fall back to near-opaque glass ---------- */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  :root {
+    --glass-1: rgba(24, 25, 31, 0.88);
+    --glass-2: rgba(28, 29, 36, 0.93);
+    --glass-3: rgba(33, 34, 42, 0.96);
+    --glass-edge: rgba(255, 255, 255, 0.20);
+    --glass-line: linear-gradient(160deg, var(--glass-2), var(--glass-1));
+  }
+  .jx-lang-btn,
+  .jx-lang-item {
+    background: rgba(24, 25, 31, 0.93) !important;
+    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 26px rgba(0, 0, 0, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 26px rgba(0, 0, 0, 0.38);
+  }
+}
+
+/* ---------- 3. no aspect-ratio: keep media boxes from collapsing ---------- */
+@supports not (aspect-ratio: 1 / 1) {
+  .card-media {
+    min-height: 200px;
+  }
+  .gallery-item img {
+    height: 240px;
+  }
+  .gpt-hero-card img {
+    height: 230px;
+  }
+  .cat-3d {
+    min-height: 340px;
+  }
+  .cat-3d img {
+    height: 230px;
+  }
+}
+
+/* ---------- 4. no object-fit: avoid stretched photos ---------- */
+@supports not (object-fit: cover) {
+  .gallery-item img {
+    height: auto;
+  }
+}
+
+/* ---------- 5. no flex gap (Safari < 14.1, Chromium < 84) ---------- */
+@supports not (gap: 1px) {
+  .brand > * + * {
+    margin-left: 10px;
+  }
+  .nav-links > * + * {
+    margin-left: 4px;
+  }
+  .hero-cta > * + * {
+    margin-left: 14px;
+  }
+  .btn-row > * + * {
+    margin-left: 14px;
+  }
+  .card-body > * + * {
+    margin-top: 8px;
+  }
+  .link-card > * + * {
+    margin-left: 18px;
+  }
+  .link-card-body > * + * {
+    margin-top: 2px;
+  }
+  .note > * + * {
+    margin-left: 16px;
+  }
+  .chip-row > * + * {
+    margin-left: 10px;
+  }
+  .pub > * + * {
+    margin-left: 26px;
+  }
+  .cv-item > * + * {
+    margin-left: 16px;
+  }
+  .footer-inner > * + * {
+    margin-top: 16px;
+  }
+  .cat-3d-face > * + * {
+    margin-top: 6px;
+  }
+  .findme-inner > * + * {
+    margin-top: 30px;
+  }
+  .social-grid > * + * {
+    margin-left: 12px;
+  }
+  .nblm-card > * + * {
+    margin-top: 18px;
+  }
+  .nblm-head > * + * {
+    margin-left: 16px;
+  }
+  .nblm-titles > * + * {
+    margin-top: 2px;
+  }
+}
+
+/* ---------- 6. column-direction overrides on small screens ---------- */
+@media (max-width: 720px) {
+  @supports not (gap: 1px) {
+    .pub > * + *,
+    .cv-item > * + *,
+    .link-card > * + *,
+    .note > * + *,
+    .nblm-head > * + * {
+      margin-left: 0;
+      margin-top: 16px;
+    }
+    .hero-cta > * + *,
+    .btn-row > * + *,
+    .chip-row > * + *,
+    .social-grid > * + * {
+      margin-left: 0;
+      margin-top: 10px;
+    }
+  }
+}
+
+/* ---------- 7. no scroll-behavior support: nothing to degrade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- 8. no CSS custom properties (pre-2016 engines) ----------
+   compat.js adds .no-cssvars to <html> when var() is unsupported.
+   Every var()-driven surface loses its value there, so paint a
+   readable dark theme instead of letting the page go unstyled. */
+.no-cssvars body {
+  background: #0d0e12;
+  color: #e9e6df;
+}
+.no-cssvars a {
+  color: #e0cf9f;
+}
+.no-cssvars .card,
+.no-cssvars .card--wide,
+.no-cssvars .link-card,
+.no-cssvars .toolkit-card,
+.no-cssvars .gpt-hero-card,
+.no-cssvars .timeline-card,
+.no-cssvars .cv-item,
+.no-cssvars .concept-box,
+.no-cssvars .pub,
+.no-cssvars .gallery-item,
+.no-cssvars .nblm-card {
+  background: rgba(20, 21, 27, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.no-cssvars .btn,
+.no-cssvars .btn--ghost,
+.no-cssvars .btn--secondary,
+.no-cssvars .chip,
+.no-cssvars .pill,
+.no-cssvars .social-btn,
+.no-cssvars .mute-btn {
+  display: inline-block;
+  background: rgba(30, 31, 38, 0.94);
+  color: #f2efe9;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 999px;
+  padding: 9px 16px;
+  text-decoration: none;
+}
+.no-cssvars .btn--primary {
+  background: #d9c58c;
+  color: #17181d;
+  border-color: #d9c58c;
+}
+.no-cssvars .site-nav,
+.no-cssvars .nav,
+.no-cssvars .jx-lang-btn,
+.no-cssvars .jx-lang-item {
+  background: rgba(16, 17, 22, 0.96);
+  color: #ece9e2;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.no-cssvars .home-page .hero-content,
+.no-cssvars .hero-content {
+  padding: 32px 22px;
+}
+.no-cssvars .container {
+  padding-left: 20px;
+  padding-right: 20px;
+}

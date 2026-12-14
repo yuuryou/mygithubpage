@@ -203,6 +203,7 @@ body.floating-ui-hidden .reference-tools {
 .reference-page-title {
   margin-bottom: 1rem;
   color: var(--amber-light, #ffb84d);
+  font-size: 5vw;
   font-size: clamp(2rem, 5vw, 3.4rem);
   line-height: 1.1;
 }
