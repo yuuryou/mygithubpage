@@ -107,6 +107,7 @@ body {
 /* ambient animated backdrop */
 .backdrop {
   position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
   inset: 0;
   z-index: -3;
   /* The base gradient is translucent so the background video (z-index -5,
@@ -153,6 +154,7 @@ body {
 /* faint grid texture */
 .noise-layer {
   position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
   inset: 0;
   z-index: -1;
   opacity: 0.5;
@@ -236,6 +238,7 @@ p { margin: 0 0 1em; }
 .glass-card::before {
   content: "";
   position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(600px 300px at var(--mx, 20%) var(--my, 0%), rgba(255,255,255,0.12), transparent 60%);
@@ -279,12 +282,14 @@ p { margin: 0 0 1em; }
 .glass-btn:active { transform: scale(0.97); }
 
 .btn-accent {
+  background: linear-gradient(135deg, var(--accent, #6ee7ff), #8fa3f5);
   background: linear-gradient(135deg, var(--accent, #6ee7ff), color-mix(in srgb, var(--accent, #6ee7ff) 55%, #a78bfa));
   color: #06121a;
   border-color: transparent;
+  box-shadow: 0 8px 30px rgba(110, 231, 255, 0.35);
   box-shadow: 0 8px 30px color-mix(in srgb, var(--accent, #6ee7ff) 35%, transparent);
 }
-.btn-accent:hover { box-shadow: 0 12px 40px color-mix(in srgb, var(--accent, #6ee7ff) 50%, transparent); }
+.btn-accent:hover { box-shadow: 0 12px 40px rgba(110, 231, 255, 0.50); box-shadow: 0 12px 40px color-mix(in srgb, var(--accent, #6ee7ff) 50%, transparent); }
 
 /* ==========================================================================
    Typographic helpers

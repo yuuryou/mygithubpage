@@ -9,6 +9,7 @@
    above it (see tokens.css .backdrop / .blob / .noise-layer). */
 .bg-video {
   position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
   inset: 0;
   z-index: -5;
   overflow: hidden;
@@ -17,6 +18,7 @@
 }
 .bg-video video {
   position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -28,6 +30,7 @@
 
 .nav {
   position: fixed;
+  top: 0; right: 0; bottom: auto; left: 0;
   inset: 0 0 auto 0;
   z-index: 100;
   height: var(--nav-h);
@@ -320,8 +323,11 @@
 .tab:hover { color: var(--ink); border-color: var(--glass-border-bright); transform: translateY(-2px); }
 .tab[aria-selected="true"] {
   color: var(--accent);
+  border-color: var(--accent); /* fallback: Chromium <111 has no color-mix */
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background: var(--glass-bg-strong, rgba(255,255,255,0.06));
   background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: 0 0 22px rgba(110, 231, 255, 0.22);
   box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
@@ -382,8 +388,11 @@ body.subnav-narrow .tabs .tab {
 }
 body.subnav-narrow .tabs .tab.is-current {
   color: var(--accent, var(--ink));
+  border-color: var(--accent);
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--glass-bg-strong, rgba(255,255,255,0.08));
   background: color-mix(in srgb, var(--accent) 14%, var(--glass-bg-strong));
+  box-shadow: 0 0 18px rgba(110, 231, 255, 0.18);
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
@@ -499,12 +508,14 @@ body.subnav-narrow .tabpanel .sub-head h3 {
   padding: 0.25em 0.75em;
   border-radius: var(--r-pill);
   color: var(--accent);
+  background: var(--glass-bg-strong, rgba(255,255,255,0.06));
   background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid var(--accent);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   cursor: pointer;
   transition: background var(--dur-f) var(--ease), transform var(--dur-f) var(--ease);
 }
-.mini-tag:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); transform: translateY(-1px); }
+.mini-tag:hover { background: var(--glass-bg-strong, rgba(255,255,255,0.10)); background: color-mix(in srgb, var(--accent) 22%, transparent); transform: translateY(-1px); }
 
 /* subcategory section headings (used when not using tabs) */
 .sub-head {
@@ -843,6 +854,7 @@ html.i18n-pending [data-render] {
   .nav-links a:hover { border-color: transparent; }
   .nav-links a.is-active {
     color: var(--ink);
+    background: var(--glass-bg-strong, rgba(255,255,255,0.10));
     background: color-mix(in srgb, var(--c1, #6ee7ff) 16%, var(--glass-bg-strong));
     border-left: 3px solid var(--c1, #6ee7ff);
     border-radius: var(--r-sm);
@@ -860,6 +872,7 @@ html.i18n-pending [data-render] {
   body.nav-open::after {
     content: "";
     position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
     inset: 0;
     z-index: 90;               /* below .nav (100) and the popout (101) */
     background: rgba(0, 0, 0, 0.42);

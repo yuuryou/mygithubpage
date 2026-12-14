@@ -9,6 +9,10 @@
    study pages, embeds). No page-level --glass-* token, no page CSS can change
    the appearance of the switcher.
 
+   Since 2026-12-14 this file also carries the *site-wide* frosted matte
+   recipe for cards, buttons, pills and list items (section at the bottom),
+   so the whole site matches the switcher instead of only .jx-lang-*.
+
    Matte / frosted tuning (uniform across the whole site):
      tint alphas     10% / 16% / 24% white  (was 5.5% / 9% / 14%)
      blur            18px                   (was 20px)
@@ -267,4 +271,199 @@
 @media (prefers-contrast: more) {
   .jx-lang-btn { background: rgba(12, 12, 16, 0.92); border-color: #fff; }
   .jx-lang-menu { background: rgba(10, 10, 14, 0.96); border-color: #fff; }
+}
+
+/* ==========================================================================
+   Site-wide frosted matte glass — cards, buttons, pills, list items
+   --------------------------------------------------------------------------
+   Same recipe as the floating switcher, deliberately extended beyond
+   .jx-lang-* so the home page and every interior page share one material:
+
+     fill    linear-gradient(160deg, 16% white -> 10% white)
+     blur    18px   saturate(1.25)
+     rim     1px rgba(255,255,255,0.24)  (painted as an inset ring, so elements
+             that had no border never shift by a pixel)
+     light   inset 0 1px 0 rgba(255,255,255,0.14)
+     depth   0 12px 34px rgba(0,0,0,0.36)
+     radius  19px (--jx-mat-radius)
+
+   Everything is declared with local --jx-mat-* tokens, so pages that do not
+   load assets/css/main.css (and therefore have no --glass-* tokens) still
+   paint the identical surface.
+   ========================================================================== */
+
+:root {
+  --jx-mat-tint-1: rgba(255, 255, 255, 0.10);
+  --jx-mat-tint-2: rgba(255, 255, 255, 0.16);
+  --jx-mat-tint-3: rgba(255, 255, 255, 0.24);
+  --jx-mat-edge: rgba(255, 255, 255, 0.24);
+  --jx-mat-inset: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --jx-mat-depth: 0 12px 34px rgba(0, 0, 0, 0.36);
+  --jx-mat-blur: 18px;
+  --jx-mat-sat: saturate(1.25);
+  --jx-mat-radius: 19px;
+  --jx-mat-line: linear-gradient(160deg, var(--jx-mat-tint-2), var(--jx-mat-tint-1));
+  /* opaque matte panel: backdrop-filter unavailable / coarse pointer / print */
+  --jx-mat-solid: linear-gradient(160deg, rgba(24, 25, 31, 0.90), rgba(14, 15, 20, 0.96));
+  /* touch devices skip the blur for performance; this softer backing keeps
+     the panel translucent (still reads as glass over the photo) instead of
+     switching to an opaque card. */
+  --jx-mat-solid-soft: linear-gradient(160deg, rgba(22, 23, 29, 0.58), rgba(12, 13, 18, 0.70));
+}
+
+/* ---- card-like surfaces ------------------------------------------------ */
+
+.card,
+.card--wide,
+.gpt-hero-card,
+.link-card,
+.toolkit-card,
+.timeline-card,
+.cv-item,
+.concept-box,
+.glass-panel-blur,
+.gallery-item,
+.findme-inner,
+.hero-content,
+.section--intro .container.narrow {
+  background-image: var(--jx-mat-line);
+  border-color: var(--jx-mat-edge);
+  border-radius: var(--jx-mat-radius);
+  -webkit-backdrop-filter: blur(var(--jx-mat-blur)) var(--jx-mat-sat);
+  backdrop-filter: blur(var(--jx-mat-blur)) var(--jx-mat-sat);
+  box-shadow: inset 0 0 0 1px var(--jx-mat-edge), var(--jx-mat-inset), var(--jx-mat-depth);
+}
+
+/* card-like lists / rows share the fill but keep their own geometry */
+.cv-item,
+.concept-box,
+.link-card,
+.toolkit-card,
+.timeline-card {
+  border-radius: var(--jx-mat-radius);
+}
+
+/* ---- buttons, pills, chips, nav capsule -------------------------------- */
+
+.btn,
+.btn--ghost,
+.btn--secondary,
+.social-btn,
+.social-ico--chip,
+.chip,
+.pill,
+.nav-pill,
+.nav-links--bar,
+.nav-toggle,
+.mute-btn {
+  background-image: var(--jx-mat-line);
+  border-color: var(--jx-mat-edge);
+  -webkit-backdrop-filter: blur(var(--jx-mat-blur)) var(--jx-mat-sat);
+  backdrop-filter: blur(var(--jx-mat-blur)) var(--jx-mat-sat);
+  box-shadow: inset 0 0 0 1px var(--jx-mat-edge), var(--jx-mat-inset), var(--jx-mat-depth);
+}
+
+/* keep the accent-filled primary CTA recognisable, but give it the same rim
+   and depth so it sits in the same material family */
+.btn--primary {
+  box-shadow: inset 0 0 0 1px var(--jx-mat-edge), inset 0 1px 0 rgba(255, 255, 255, 0.30), var(--jx-mat-depth);
+}
+
+/* ---- fallback 1: no backdrop-filter (older Chromium / Samsung Internet,
+        Firefox with the filter disabled, forced-colors, etc.) ------------- */
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .card,
+  .card--wide,
+  .gpt-hero-card,
+  .link-card,
+  .toolkit-card,
+  .timeline-card,
+  .cv-item,
+  .concept-box,
+  .glass-panel-blur,
+  .gallery-item,
+  .findme-inner,
+  .hero-content,
+  .section--intro .container.narrow {
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.05)), var(--jx-mat-solid);
+  }
+
+  .btn,
+  .btn--ghost,
+  .btn--secondary,
+  .social-btn,
+  .social-ico--chip,
+  .chip,
+  .pill,
+  .nav-pill,
+  .nav-links--bar,
+  .nav-toggle,
+  .mute-btn {
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06)), var(--jx-mat-solid);
+  }
+}
+
+/* background-image may already be consumed by a photo layer (e.g. card with
+   an inline background-image): keep the opaque panel as the *last* layer so
+   the surface still reads as matte glass when blur is missing */
+@supports not (backdrop-filter: blur(1px)) {
+  .card,
+  .link-card,
+  .toolkit-card,
+  .concept-box,
+  .findme-inner,
+  .social-btn,
+  .chip {
+    background-color: rgba(18, 19, 24, 0.92);
+  }
+}
+
+/* ---- fallback 2: touch-only devices ------------------------------------
+   main.css deliberately drops backdrop-filter on home glass layers under a
+   coarse pointer (WebKit/iPadOS compositing bug blanked text). Do the same
+   everywhere, but paint the matte panel instead of leaving a 5% tint that
+   reads as "no glass at all" on phones such as Samsung Internet. */
+
+@media (pointer: coarse) and (hover: none) {
+  .card,
+  .card--wide,
+  .gpt-hero-card,
+  .link-card,
+  .toolkit-card,
+  .timeline-card,
+  .cv-item,
+  .concept-box,
+  .glass-panel-blur,
+  .gallery-item,
+  .findme-inner,
+  .hero-content,
+  .section--intro .container.narrow,
+  .btn,
+  .btn--ghost,
+  .social-btn,
+  .chip,
+  .nav-pill,
+  .nav-links--bar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-image: var(--jx-mat-line), var(--jx-mat-solid-soft);
+  }
+}
+
+/* ---- fallback 3: print / forced colours -------------------------------- */
+
+@media print {
+  .card,
+  .link-card,
+  .toolkit-card,
+  .social-btn,
+  .chip,
+  .nav-links--bar {
+    background-image: none;
+    background-color: #ffffff;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

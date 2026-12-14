@@ -26,17 +26,31 @@
   --nav-h: 72px;
   --maxw: 1180px;
   --maxw-narrow: 760px;
-  /* iOS liquid glass tokens (dark theme: low-alpha white frosted layers) */
-  --glass-1: rgba(255, 255, 255, 0.055);
-  --glass-2: rgba(255, 255, 255, 0.09);
-  --glass-3: rgba(255, 255, 255, 0.14);
-  --glass-edge: rgba(255, 255, 255, 0.16);
-  --glass-hi: rgba(255, 255, 255, 0.12);
+  /* Frosted matte glass tokens — one recipe shared with assets/css/lang.css
+     (the floating "文A" switcher), applied site-wide:
+       tint alphas  10% / 16% / 24% white   (was 5.5% / 9% / 14%)
+       blur         18px                    (was 20px)
+       saturation   1.25                    (was 1.45 — lower = more matte)
+       rim          rgba(255,255,255,0.24)  (was 0.16)
+       shadow       0 12px 34px rgba(0,0,0,0.36) + inset top light
+       radius       19px via --glass-radius                       */
+  --glass-1: rgba(255, 255, 255, 0.10);
+  --glass-2: rgba(255, 255, 255, 0.16);
+  --glass-3: rgba(255, 255, 255, 0.24);
+  --glass-edge: rgba(255, 255, 255, 0.24);
+  --glass-hi: rgba(255, 255, 255, 0.20);
   --glass-line: linear-gradient(160deg, var(--glass-2), var(--glass-1));
-  --glass-blur: 20px;
-  --glass-sat: saturate(1.45);
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  --glass-shadow: var(--glass-inset), 0 10px 34px rgba(0, 0, 0, 0.34);
+  --glass-blur: 18px;
+  --glass-sat: saturate(1.25);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --glass-shadow: var(--glass-inset), 0 12px 34px rgba(0, 0, 0, 0.36);
+  --glass-radius: 19px;
+  /* Opaque matte panels — used where backdrop-filter is unavailable, on
+     coarse-pointer devices, and wherever text sits on a busy photo. */
+  --glass-solid-top: rgba(24, 25, 31, 0.90);
+  --glass-solid-bottom: rgba(14, 15, 20, 0.96);
+  --glass-solid: linear-gradient(160deg, var(--glass-solid-top), var(--glass-solid-bottom));
+  --glass-solid-soft: linear-gradient(160deg, rgba(22, 23, 29, 0.58), rgba(12, 13, 18, 0.70));
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -137,11 +151,11 @@ a:hover { text-decoration: none; }
 
 /* ---------- hero (home) ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.hero-media { position: absolute; inset: 0; background: #101014 url("https://img1.wsimg.com/isteam/stock/1143") center/cover no-repeat; }
+.hero-media { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; background: #101014 url("https://img1.wsimg.com/isteam/stock/1143") center/cover no-repeat; }
 .hero-media iframe { width: 100%; height: 100%; border: 0; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
 .hero-media--gif { background-size: cover; background-position: center; animation: hero-kenburns 16s ease-in-out infinite alternate; }
 @keyframes hero-kenburns { from { transform: scale(1.02); } to { transform: scale(1.14); } }
-.hero-scrim { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(11,11,14,0.35) 0%, rgba(11,11,14,0.78) 78%, rgba(11,11,14,0.92) 100%); }
+.hero-scrim { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; background: radial-gradient(ellipse at center, rgba(11,11,14,0.35) 0%, rgba(11,11,14,0.78) 78%, rgba(11,11,14,0.92) 100%); }
 .hero-content { position: relative; z-index: 2; text-align: center; padding: 24px; max-width: 900px; }
 .hero-title { font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; }
 .hero-title--main { font-size: clamp(56px, 10vw, 128px); }
@@ -156,13 +170,18 @@ a:hover { text-decoration: none; }
 
 /* ---------- fixed full-page background (home, global layers) ---------- */
 .home-bg {
-  position: fixed; inset: 0; z-index: 0;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 0;
   overflow: hidden; pointer-events: none;
   background-color: #101014;
+  /* Poster JPEG is the base layer on every viewport: if the video is blocked
+     (low power mode / autoplay denied) or the browser cannot decode it, the
+     photo still paints instead of a flat colour. */
+  background-image: url("../photos/meadow/home-poster.jpg");
   background-size: cover; background-position: center;
+  background-repeat: no-repeat;
 }
 .home-bg-video {
-  position: absolute; inset: 0;
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover; object-position: center;
 }
@@ -345,7 +364,7 @@ a:hover { text-decoration: none; }
 .gallery-item figcaption { padding: 10px 14px; font-size: 12px; color: var(--text-mute); letter-spacing: 0.05em; }
 
 /* ---------- lightbox ---------- */
-.lightbox { position: fixed; inset: 0; z-index: 1500; background: linear-gradient(160deg, rgba(24, 22, 28, 0.58), rgba(8, 8, 11, 0.72)); display: grid; place-items: center; padding: 40px; -webkit-backdrop-filter: blur(28px) var(--glass-sat); backdrop-filter: blur(28px) var(--glass-sat); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
+.lightbox { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 1500; background: linear-gradient(160deg, rgba(24, 22, 28, 0.58), rgba(8, 8, 11, 0.72)); display: grid; place-items: center; padding: 40px; -webkit-backdrop-filter: blur(28px) var(--glass-sat); backdrop-filter: blur(28px) var(--glass-sat); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
 .lightbox[hidden] { display: none; }
 .lightbox.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.35s ease, visibility 0s; }
 .lightbox img { max-width: min(92vw, 1200px, calc(100vw - 80px)); max-height: 82vh; object-fit: contain; border-radius: 8px; opacity: 0; transform: scale(0.96); transition: opacity 0.32s ease, transform 0.38s var(--ease); }
@@ -413,7 +432,7 @@ a:hover { text-decoration: none; }
 .cat-3d-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.85s var(--ease); }
 .cat-3d:hover .cat-3d-inner, .cat-3d.is-flipped .cat-3d-inner { transform: rotateY(180deg); }
 .cat-3d-face {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   padding: 34px 24px 30px; background: var(--glass-line);
   border: 1px solid var(--glass-edge); border-radius: 22px; overflow: hidden;
   -webkit-backdrop-filter: blur(var(--glass-blur)) var(--glass-sat); backdrop-filter: blur(var(--glass-blur)) var(--glass-sat);
@@ -423,7 +442,7 @@ a:hover { text-decoration: none; }
   transition: border-color 0.35s, box-shadow 0.35s;
 }
 .cat-3d-face::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; pointer-events: none;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(232,168,124,0.10), transparent 55%);
   opacity: 0; transition: opacity 0.4s;
 }
@@ -496,7 +515,7 @@ a:hover { text-decoration: none; }
 
 /* ---------- spotlight cards (home grid) ---------- */
 .card::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; pointer-events: none; border-radius: inherit;
   background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.06), transparent 50%);
   opacity: 0; transition: opacity 0.4s;
 }
@@ -598,7 +617,7 @@ a:hover { text-decoration: none; }
     border-bottom: 1px solid rgba(255, 255, 255, 0.17);
     box-shadow: var(--glass-inset), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 8px 28px rgba(0, 0, 0, 0.22);
     display: none;
-    max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain;
+    max-height: calc(100vh - var(--nav-h)); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain;
   }
   .nav-links--sheet.open { display: flex; }
   .nav-toggle { display: block; }
@@ -655,7 +674,7 @@ a:hover { text-decoration: none; }
      Mobile GPUs re-sample backdrop-filter against the video on every
      frame, which made the background scroll laggy / reveal black space
      and made card blur pop in only after scrolling stopped. */
-  .home-bg { background-image: url("../photos/meadow/home-poster.jxl"); }
+  .home-bg { background-image: url("../photos/meadow/home-poster.jpg"); }
   .home-bg-video { display: none; }
   /* 2026-09-17 fix: iPadOS kept the full-screen video + glass layers, and
      WebKit's backdrop-filter compositing bug blanked hero/card text until
@@ -666,6 +685,11 @@ a:hover { text-decoration: none; }
   .home-page .section--intro .container.narrow {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+    /* Blur stays off on touch devices, but the surface must still read as
+       frosted matte glass: paint the opaque panel instead of leaving the old
+       5.5%-alpha tint (which looked like no glass at all on phones). */
+    background-image: var(--glass-line), var(--glass-solid-soft);
+    background-color: transparent;
   }
   .gallery-item figcaption { transform: none; padding: 22px 12px 10px; }
   .gallery-item:hover img { transform: none; }
@@ -708,9 +732,15 @@ a:hover { text-decoration: none; }
    drift (ken-burns) per frame; dark glass keeps text readable.
    ============================================================ */
 .wm-page { background: #0a0a0d; }
-.wm-cinema { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.wm-cinema { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  /* Static JPEG first frame: browsers that cannot decode the JXL slide set
+     (any Chromium build, incl. Samsung Internet) still paint a photo
+     backdrop instead of an empty stage. */
+  background-color: #101014;
+  background-image: url("../photos-hero/meadow/1762924387843.jpg");
+  background-size: cover; background-position: center; background-repeat: no-repeat; }
 .wm-cinema .wm-slides,
-.wm-cinema .wm-slide { position: absolute; inset: 0; }
+.wm-cinema .wm-slide { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; }
 .wm-slide {
   background-size: cover; background-position: center;
   opacity: 0; visibility: hidden;
@@ -725,7 +755,7 @@ a:hover { text-decoration: none; }
   to { transform: scale(1.16) translate3d(1.4%, -1%, 0); }
 }
 .wm-scrim {
-  position: absolute; inset: 0; z-index: 1;
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 1;
   background:
     radial-gradient(ellipse at center, rgba(10, 10, 13, 0.16) 0%, rgba(10, 10, 13, 0.42) 58%, rgba(10, 10, 13, 0.66) 100%);
 }
@@ -805,7 +835,7 @@ a:hover { text-decoration: none; }
   box-shadow: var(--glass-inset), 0 12px 38px rgba(0, 0, 0, 0.32);
 }
 .cv-section::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(620px circle at var(--lx, 50%) var(--ly, 26%), rgba(255, 255, 255, 0.13), transparent 46%),
     linear-gradient(115deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 30%, transparent 52%, rgba(255, 255, 255, 0.03) 74%, transparent 88%);
@@ -973,10 +1003,10 @@ body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 8px rgba(0, 0, 0, 0.18)
 .publications-page .findme,
 .publications-page .site-footer { position: relative; z-index: 3; }
 .pub-stage {
-  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
 }
 .pub-stage-img {
-  position: absolute; inset: -2%;
+  position: absolute; top: -2%; right: -2%; bottom: -2%; left: -2%; inset: -2%;
   background: #101014 center/cover no-repeat;
   transform: scale(1.05);
   filter: saturate(0.92) brightness(0.78);
@@ -984,12 +1014,12 @@ body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 8px rgba(0, 0, 0, 0.18)
 }
 @keyframes pub-stage-kenburns { to { transform: scale(1.16); } }
 .pub-stage-scrim {
-  position: absolute; inset: 0; z-index: 1;
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 1;
   background:
     radial-gradient(ellipse at 50% 30%, rgba(10, 10, 14, 0.32) 0%, rgba(10, 10, 14, 0.52) 60%, rgba(10, 10, 14, 0.78) 100%),
     linear-gradient(180deg, rgba(10, 10, 14, 0.74) 0%, rgba(10, 10, 14, 0.42) 30%, rgba(10, 10, 14, 0.5) 62%, rgba(10, 10, 14, 0.82) 100%);
 }
-.pub-stage-floats { position: absolute; inset: 0; z-index: 2; }
+.pub-stage-floats { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 2; }
 .pub-float {
   position: absolute; top: 104%;
   display: grid; place-items: center;
@@ -1038,10 +1068,10 @@ body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 8px rgba(0, 0, 0, 0.18)
    Same stage language as .pub-stage on the Publications page.
    ============================================================ */
 .page-bg {
-  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
 }
 .page-bg-img {
-  position: absolute; inset: -2%;
+  position: absolute; top: -2%; right: -2%; bottom: -2%; left: -2%; inset: -2%;
   background: #101014 center/cover no-repeat;
   transform: scale(1.05);
   filter: saturate(0.92) brightness(0.74);
@@ -1049,7 +1079,7 @@ body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 8px rgba(0, 0, 0, 0.18)
 }
 @keyframes page-bg-kenburns { to { transform: scale(1.16); } }
 .page-bg-scrim {
-  position: absolute; inset: 0; z-index: 1;
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 1;
   background:
     radial-gradient(ellipse at 50% 30%, rgba(10, 10, 14, 0.30) 0%, rgba(10, 10, 14, 0.52) 60%, rgba(10, 10, 14, 0.78) 100%),
     linear-gradient(180deg, rgba(10, 10, 14, 0.72) 0%, rgba(10, 10, 14, 0.40) 30%, rgba(10, 10, 14, 0.48) 62%, rgba(10, 10, 14, 0.82) 100%);
@@ -1236,7 +1266,7 @@ body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 8px rgba(0, 0, 0, 0.18)
 .cv-section::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   z-index: -2;
   pointer-events: none;
   background: linear-gradient(170deg, rgba(6, 9, 12, 0.58), rgba(6, 9, 12, 0.30) 62%, rgba(6, 9, 12, 0.38));
@@ -1332,7 +1362,7 @@ body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 8px rgba(0, 0, 0, 0.18)
 .journey-map::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   z-index: 0;
   background:
     radial-gradient(ellipse at 50% 34%, rgba(10, 10, 14, 0.28) 0%, rgba(10, 10, 14, 0.44) 62%, rgba(10, 10, 14, 0.62) 100%),
@@ -1343,7 +1373,7 @@ body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 8px rgba(0, 0, 0, 0.18)
 .journey-map::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   z-index: 3;
   background:
     radial-gradient(340px circle at var(--mx, 50%) var(--my, 40%),
