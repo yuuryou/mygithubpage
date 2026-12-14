@@ -1745,3 +1745,18 @@ body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 8px rgba(0, 0, 0, 0.18)
 @media (max-width: 360px) {
   .home-page .hero-sub { font-size: 12px; }
 }
+
+/* ============ 2026-12-14 top-bar restore ============
+   The site-wide matte pass re-tuned --glass-sat (1.45 -> 1.25) and
+   --glass-inset (10% -> 14% highlight) for card and button surfaces. The
+   header was never meant to change, so its two glass surfaces get the
+   original liquid-glass values back: .site-nav itself and its mobile
+   expansion panel .nav-links--sheet. Cards, body buttons and the language
+   float button keep the new matte tokens; nav links and the hamburger keep
+   their own original background/border/shadow (nothing added on top). */
+.site-nav,
+.nav-links--sheet {
+  -webkit-backdrop-filter: blur(24px) saturate(1.45);
+  backdrop-filter: blur(24px) saturate(1.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 8px 28px rgba(0, 0, 0, 0.22);
+}

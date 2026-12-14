@@ -353,8 +353,6 @@
 .chip,
 .pill,
 .nav-pill,
-.nav-links--bar,
-.nav-toggle,
 .mute-btn {
   background-image: var(--jx-mat-line);
   border-color: var(--jx-mat-edge);
@@ -397,8 +395,6 @@
   .chip,
   .pill,
   .nav-pill,
-  .nav-links--bar,
-  .nav-toggle,
   .mute-btn {
     background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06)), var(--jx-mat-solid);
   }
@@ -443,8 +439,7 @@
   .btn--ghost,
   .social-btn,
   .chip,
-  .nav-pill,
-  .nav-links--bar {
+  .nav-pill {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background-image: var(--jx-mat-line), var(--jx-mat-solid-soft);
@@ -458,8 +453,7 @@
   .link-card,
   .toolkit-card,
   .social-btn,
-  .chip,
-  .nav-links--bar {
+  .chip {
     background-image: none;
     background-color: #ffffff;
     box-shadow: none;
